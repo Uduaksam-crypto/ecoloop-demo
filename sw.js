@@ -1,5 +1,5 @@
 /* Minimal offline cache for the EcoLoop demo PWA. */
-const CACHE = 'ecoloop-demo-v8';
+const CACHE = 'ecoloop-demo-v9';
 const FILES = [
   './', './index.html', './icon.svg', './manifest.webmanifest',
   './src/styles.css', './src/data.js', './src/store.js', './src/api.js', './src/auth.js', './src/views.js', './src/app.js'
@@ -18,6 +18,8 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+  const url = new URL(event.request.url);
+  if (url.origin !== self.location.origin || url.pathname.indexOf('/.netlify/functions/') === 0) return;
   event.respondWith(
     caches.match(event.request).then((cached) => {
       const network = fetch(event.request).then((response) => {

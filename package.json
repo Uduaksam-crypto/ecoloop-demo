@@ -5,6 +5,7 @@
   "description": "EcoLoop hackathon demo with a Netlify Functions backend and Netlify Blobs persistence",
   "scripts": {
     "build:runtime": "node scripts/build-runtime.js",
+    "test:backend": "npm run build:runtime && node scripts/test-backend.js",
     "dev": "npm run build:runtime && netlify dev",
     "deploy": "npm run build:runtime && netlify deploy --prod"
   },

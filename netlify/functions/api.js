@@ -305,7 +305,8 @@ exports.handler = async function handler(event) {
     const account = sessionAccount(db, token);
 
     if (route === 'state' && method === 'GET') {
-      if (!user) return json(401, { error: 'Session expired. Log in again.' });
+      if (!user || !account) return json(401, { error: 'Session expired. Log in again.' });
+      if (!account.demoController) db.state.currentUserId = user.id;
       return json(200, { user, state: db.state });
     }
 
