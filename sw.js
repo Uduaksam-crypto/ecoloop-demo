@@ -1,5 +1,5 @@
 /* Minimal offline cache for the EcoLoop demo PWA. */
-const CACHE = 'ecoloop-demo-v9';
+const CACHE = 'ecoloop-demo-v10';
 const FILES = [
   './', './index.html', './icon.svg', './manifest.webmanifest',
   './src/styles.css', './src/data.js', './src/store.js', './src/api.js', './src/auth.js', './src/views.js', './src/app.js'

@@ -104,7 +104,7 @@
       '<div class="story-footer">One neighbourhood · one recycler · a few collectors · real proof</div>' +
       '</section>' +
       '<section class="auth-side"><div class="auth-card">' + authForm(ctx) + '</div>' +
-      '<p class="auth-disclaimer">Demo only. Accounts and wallets are stored locally in this browser; no real money, airtime or tokens are involved.</p>' +
+      '<p class="auth-disclaimer">Demo only. Hosted accounts and sessions are stored on the server; offline/local mode stores them in this browser. No real money, airtime or tokens are involved.</p>' +
       '</section></div>' + renderToasts(ctx);
   }
 

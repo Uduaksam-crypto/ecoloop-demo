@@ -8,7 +8,8 @@ The public deployment runs on **Netlify**: static frontend, a Netlify Function b
 
 ### Public demo
 
-Live URL: _to be added after deployment_.
+Live URL: <https://ecoloop-demo.netlify.app>
+GitHub repo: <https://github.com/Uduaksam-crypto/ecoloop-demo>
 
 ### Local, with backend
 
