@@ -17,5 +17,12 @@
   },
   "engines": {
     "node": ">=20"
+  },
+  "allowScripts": {
+    "netlify-cli@21.6.0": true,
+    "@parcel/watcher@2.4.0": true,
+    "esbuild@0.25.4": true,
+    "sharp@0.32.6": true,
+    "fsevents@2.3.3": true
   }
 }
