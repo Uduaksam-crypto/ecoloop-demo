@@ -76,7 +76,7 @@ The backend is server-authoritative: the browser sends an action (for example `a
 | `POST /.netlify/functions/api/action` | Replay an allowed store action |
 | `POST /.netlify/functions/api/reset` | Restore seed state (demo controller/admin only) |
 
-Persistence uses a single Netlify Blobs store (`ecoloop-data`) and key (`database-v1`). `scripts/build-runtime.js` embeds `src/data.js` and `src/store.js` into `netlify/functions/ecoloop-runtime.generated.js` so the server and browser apply identical workflow rules without runtime filesystem access.
+Persistence uses a single Netlify Blobs store (`ecoloop-data`) and key (`database-v1`). `scripts/build-runtime.js` embeds `src/data.js` and `src/store.js` into `netlify/lib/ecoloop-runtime.generated.js` so the server and browser apply identical workflow rules without runtime filesystem access.
 
 ### Deploy
 
@@ -118,9 +118,11 @@ package.json          Netlify CLI + Blobs dependency and scripts
 netlify.toml          Netlify build/function/header config
 scripts/
   build-runtime.js    Generates the bundled browser rules for the backend
-netlify/functions/
-  api.js              Backend API, auth, sessions, role checks, persistence
-  ecoloop-runtime.generated.js  Generated from src/data.js + src/store.js
+netlify/
+  functions/
+    api.js            Backend API, auth, sessions, role checks, persistence
+  lib/
+    ecoloop-runtime.generated.js  Generated from src/data.js + src/store.js
 src/
   data.js             Materials, seed data, hashing, formatting helpers
   store.js            State, actions, reward logic, optional backend sync

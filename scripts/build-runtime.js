@@ -17,5 +17,7 @@ const output = [
   ''
 ].join('\n');
 
-fs.writeFileSync(path.join(root, 'netlify', 'functions', 'ecoloop-runtime.generated.js'), output);
-console.log('Generated netlify/functions/ecoloop-runtime.generated.js');
+const outDir = path.join(root, 'netlify', 'lib');
+fs.mkdirSync(outDir, { recursive: true });
+fs.writeFileSync(path.join(outDir, 'ecoloop-runtime.generated.js'), output);
+console.log('Generated netlify/lib/ecoloop-runtime.generated.js');

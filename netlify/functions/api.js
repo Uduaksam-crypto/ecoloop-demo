@@ -6,7 +6,7 @@
 let blobs = null;
 try { blobs = require('@netlify/blobs'); } catch (_) { /* local fallback */ }
 
-const runtime = require('./ecoloop-runtime.generated');
+const runtime = require('../lib/ecoloop-runtime.generated');
 const vm = require('vm');
 const nodeCrypto = require('crypto');
 
